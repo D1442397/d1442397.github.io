@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘星盤占卜</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="一個有趣的靜態運勢占卜網站，為你解析工作、學業、愛情與金錢運勢。">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 神秘星盤占卜 🔮</h1>
+            <p>閉上眼睛，在心中默念你的問題，然後點擊下方魔法陣開始占卜。</p>
+        </header>
+
+        <main>
+            <!-- 占卜互動區 -->
+            <div id="divination-area">
+                <div class="magic-circle" id="magic-circle">
+                    <span class="circle-text">🔯</span>
+                </div>
+                <button id="start-btn" class="action-btn">開始占卜</button>
+            </div>
+
+            <!-- 結果顯示區 -->
+            <div id="result-area" class="hidden">
+                <h2 id="result-title">運勢類型</h2>
+                <p id="result-desc" class="desc-text">簡單說明</p>
+                
+                <div class="details-grid">
+                    <div class="detail-card hover-effect">
+                        <h3>💼 工作</h3>
+                        <p id="result-work">...</p>
+                    </div>
+                    <div class="detail-card hover-effect">
+                        <h3>📚 學業</h3>
+                        <p id="result-study">...</p>
+                    </div>
+                    <div class="detail-card hover-effect">
+                        <h3>❤️ 愛情</h3>
+                        <p id="result-love">...</p>
+                    </div>
+                    <div class="detail-card hover-effect">
+                        <h3>💰 金錢</h3>
+                        <p id="result-money">...</p>
+                    </div>
+                </div>
+
+                <p id="result-closing" class="closing-text">結語</p>
+                <button id="retry-btn" class="action-btn secondary-btn">再占卜一次</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

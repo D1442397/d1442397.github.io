@@ -1,0 +1,270 @@
+:root {
+    /* 質感深色主題調色盤 */
+    --primary-color: #a855f7;
+    --secondary-color: #d946ef;
+    --bg-gradient-start: #0f172a;
+    --bg-gradient-mid: #2e1065;
+    --bg-gradient-end: #020617;
+    --text-light: #f8fafc;
+    --text-muted: #cbd5e1;
+    --card-bg: rgba(30, 41, 59, 0.4);
+    --border-color: rgba(168, 85, 247, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: radial-gradient(circle at center, var(--bg-gradient-mid) 0%, var(--bg-gradient-start) 50%, var(--bg-gradient-end) 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* 背景動畫效果 */
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    /* 玻璃擬物化設計 (Glassmorphism) */
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(to right, #e879f9, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* 魔法陣動畫元素 */
+.magic-circle {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 35px;
+    border: 2px dashed rgba(168, 85, 247, 0.5);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4.5rem;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.1);
+    position: relative;
+}
+
+.magic-circle::before, .magic-circle::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid transparent;
+}
+
+.magic-circle::before {
+    border-top-color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    animation: spin 6s linear infinite;
+}
+
+.magic-circle::after {
+    border-left-color: var(--secondary-color);
+    border-right-color: var(--secondary-color);
+    animation: spinReverse 8s linear infinite;
+}
+
+.magic-circle.spinning {
+    animation: draw-energy 1.5s ease-in-out infinite;
+}
+.magic-circle.spinning::before {
+    animation: spin 1s linear infinite;
+    border-top-color: #fff;
+    border-bottom-color: #fff;
+}
+.magic-circle.spinning::after {
+    animation: spinReverse 1.5s linear infinite;
+    border-left-color: #fff;
+    border-right-color: #fff;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+@keyframes spinReverse {
+    100% { transform: rotate(-360deg); }
+}
+@keyframes draw-energy {
+    0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2), inset 0 0 10px rgba(168, 85, 247, 0.1); transform: scale(1); }
+    50% { box-shadow: 0 0 60px rgba(217, 70, 239, 0.6), inset 0 0 30px rgba(217, 70, 239, 0.4); transform: scale(1.05); }
+}
+
+/* 按鈕樣式 */
+.action-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    font-size: 1.15rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(45deg);
+    transition: 0.5s ease;
+    opacity: 0;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(217, 70, 239, 0.6);
+}
+
+.action-btn:hover::after {
+    opacity: 1;
+    left: 100%;
+}
+
+.action-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(168, 85, 247, 0.4);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: #e879f9;
+    margin-top: 25px;
+    box-shadow: none;
+}
+
+.secondary-btn:hover {
+    background: rgba(168, 85, 247, 0.15);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#result-area {
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* 結果呈現文字樣式 */
+#result-title {
+    font-size: 2.5rem;
+    color: #fef08a; /* 金黃色 */
+    margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(253, 224, 71, 0.5);
+    letter-spacing: 2px;
+}
+
+.desc-text {
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 500px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-card {
+    background: var(--card-bg);
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.detail-card:hover {
+    transform: translateY(-5px);
+    background: rgba(30, 41, 59, 0.7);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+.detail-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    color: #e879f9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.closing-text {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #c084fc;
+    margin: 25px 0 15px;
+    font-style: italic;
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.3);
+}
